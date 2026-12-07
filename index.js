@@ -973,3 +973,5 @@ app.post('/api/admin/map/paint', async (c) => {
 
   return c.json({ success: true, count: rows.length });
 });
+
+export default app;
