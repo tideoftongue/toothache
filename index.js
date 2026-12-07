@@ -25,7 +25,7 @@ app.use(
 );
 
 // mounts better auth onto hono
-app.on(['POST', 'GET'], '/api/auth/**', (c) => auth.handler(c.req.raw));
+app.on(['POST', 'GET'], '/api/auth/*', (c) => auth.handler(c.req.raw));
 
 // queries require auth, managed through middleware to access supabase
 app.use('/api/nations', authMiddleware);
