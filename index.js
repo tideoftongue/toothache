@@ -56,6 +56,25 @@ app.get('/api/nations', authMiddleware, async (c) => {
   return c.json(data);
 });
 
+app.get('/api/nations/me', authMiddleware, async (c) => {
+  const supabase = c.get('supabase');
+  const session = c.get('session');
+
+  const { data: nation, error } = await supabase
+    .from('nations')
+    .select('*')
+    .eq('user_id', session.user.id)
+    .single();
+
+  if (error) {
+    if (error.code === 'PGRST116')
+      return c.json({ error: 'You have not created a nation yet.' }, 404);
+    return c.json({ error: error.message }, 500);
+  }
+
+  return c.json(nation);
+});
+
 // get nation from id
 app.get('/api/nations/:id', async (c) => {
   const supabase = c.get('supabase');
